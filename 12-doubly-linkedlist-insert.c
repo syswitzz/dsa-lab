@@ -61,7 +61,6 @@ void insertAtEnd(struct Node** head, int data){
 }
 
 
-
 // 12.3 - Insert a node in Doubly LL at a Certain Position 
 void insertAtPosition(struct Node* *head, int data, int pos){
     if (*head == NULL || pos ==1){
@@ -91,6 +90,31 @@ void insertAtPosition(struct Node* *head, int data, int pos){
 }
 
 
+// 12.4 - Reverse a doubly Linkedlist 
+void reverseList(struct Node** head){
+    // temp -> next = current -> prev;
+    // temp -> prev = current -> next;
+
+    struct Node* current = *head;
+    struct Node* nextNode = NULL;
+    struct Node* newHead =  NULL;
+
+    while(current != NULL){
+        nextNode = current -> next;     // save the next node
+
+        // swap next and prev pointers
+        current -> next = current -> prev;      
+        current -> prev = nextNode;
+
+        if (nextNode == NULL){
+            newHead = current;   // last node becomes the new head
+        }
+        current = nextNode;
+    }
+    *head = newHead;
+}
+
+
 void printList(struct Node* head){
     while(head!=NULL){
         printf("%d ", head-> data);
@@ -112,5 +136,8 @@ int main(){
     printList(head);
 
     insertAtPosition(&head, 30, 4);
+    printList(head);
+
+    reverseList(&head);
     printList(head);
 }
